@@ -65,6 +65,31 @@ coincidenza è del tutto possibile.
   banda è sceso da circa 197.000 a 129.000.
 - **Un solo periodo di mercato:** la scoperta copre una settimana.
 
+### Controllo intermedio (04/12/2026): solo descrittivo, nessuna conclusione
+
+Script: `python3 analisi/gex_prezzo_fisso.py`, regole invariate, dati fino al 04/12/2026 21:01 UTC
+(commit `8fa31bc`). Siamo sotto i 40 giorni di verifica, quindi questi numeri **non** decidono H1.
+
+- **Osservazioni:** 27 giorni di verifica per asset (05/11 – 03/12/2026, alle 08:01 UTC).
+  Esclusi per la regola delle 22 ore il 20/11 e il 21/11: mancano le ore delle 20:01 e 21:01 UTC
+  del 20/11 nei dati orari. Il 04/12 non conta ancora perché le 24 ore successive non sono finite.
+- **Serie oraria:** 900 ore per asset. Correlazione tra variazioni a 24h e rendimento a 24h:
+  BTC 0,40 col GEX vero e −0,13 a prezzo fisso; ETH 0,50 e −0,10.
+
+| asset | campione | giorni | Spearman GEX a prezzo fisso / movimento 24h | p (una coda) | coefficiente GEX con DVOL e vol. passata |
+|---|---|---|---|---|---|
+| BTC | scoperta | 7 | −0,79 | 0,023 | |
+| BTC | verifica | 27 | −0,20 | 0,164 | +0,048 |
+| ETH | scoperta | 7 | −0,93 | 0,003 | |
+| ETH | verifica | 27 | −0,14 | 0,236 | −0,94 |
+
+- **Lettura descrittiva:** nella verifica la correlazione è nella direzione attesa ma molto più
+  debole che nella scoperta e non significativa. Su BTC, a parità di DVOL e volatilità passata, il
+  coefficiente del GEX è già positivo, cioè contrario all'ipotesi.
+- **Prossimo passo:** il test formale si fa con circa **40 giorni di verifica**, attesi intorno al
+  **16–17/12/2026** se la raccolta non ha altri buchi (il 40° giorno utile è il 16/12 alle 08:01
+  UTC, valutabile dopo le 08:01 del 17/12). Le regole restano quelle fissate sopra.
+
 ## Studio storico Tardis (81 primi del mese, 03/2020 – 11/2026)
 
 Fatto il 07/11/2026 dopo aver fissato H1, quindi **non** sostituisce il test di H1: usa dati
