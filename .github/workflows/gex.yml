@@ -10,6 +10,9 @@ concurrency: raccolta-gex
 
 jobs:
   raccolta:
+    # Raccolta sospesa dal 18/12/2026: test sul GEX chiusi (vedi IPOTESI_DA_TESTARE.md).
+    # Gli avvii esterni risultano "skipped". Per riattivarla togliere questa riga.
+    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
