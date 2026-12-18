@@ -55,6 +55,25 @@ coincidenza è del tutto possibile.
 - **Verifica di robustezza (non decisiva):** stesso test escludendo i giorni di scadenza mensile
   Deribit (ultimo venerdì del mese), quando l'OI cambia di colpo.
 
+### Esito del test (15/12/2026): H1 NON CONFERMATA
+
+Script: `python3 analisi/gex_prezzo_fisso.py`, regole invariate. 38 giorni di verifica per asset
+(05/11 – 14/12/2026), un'osservazione al giorno alle 08:01 UTC.
+
+| | Spearman GEX a prezzo fisso / movimento 24h | p (una coda) | GEX nel controllo con DVOL e vol. passata |
+|---|---|---|---|
+| **BTC (test principale)** | −0,04 | 0,41 | −0,02 (IC 90% da −0,10 a +0,08) |
+| ETH (conferma) | −0,05 | 0,38 | −0,20 (IC 90% da −1,51 a +1,12) |
+| BTC senza la scadenza mensile del 27/11 | −0,06 | 0,37 | |
+| ETH senza la scadenza mensile del 27/11 | −0,07 | 0,34 | |
+
+- Il test principale non è significativo e il controllo comprende lo zero: H1 non confermata.
+- Il segnale dei giorni di scoperta è sparito: su BTC Spearman −0,79 (7 giorni), −0,28 a metà
+  verifica (15 giorni, controllo informale del 21/11), −0,04 a fine verifica.
+- Il DVOL invece anticipa il movimento delle 24 ore successive (Spearman +0,54 su BTC).
+- Coerente con lo studio storico Tardis qui sotto: il GEX non aggiunge niente alla volatilità implicita.
+- Raccolta oraria sospesa il 18/12/2026 (`if: false` in `.github/workflows/gex.yml`).
+
 ### Limiti noti
 
 - **Segno:** assume dealer lunghi sulle call e corti sulle put. Su Deribit molti clienti vendono
